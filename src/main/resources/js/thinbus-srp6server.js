@@ -324,6 +324,16 @@ SRP6JavascriptServerSession.prototype.step2 = function(Astr, M1client) {
 
     var A = fromHex(Astr);
 
+    var ZERO = null;
+
+    /* jshint ignore:start */
+    ZERO = BigInteger.ZERO;
+    /* jshint ignore:end */
+
+    if (A.mod(this.N).equals(ZERO)) {
+        throw new Error("SRP6Exception bad client public value 'A' as A == 0 (mod N)");
+    }
+
     var Bstr = this.toHex(this.B);
 
     var u = this.computeU(Astr, Bstr);
