@@ -262,7 +262,7 @@ Version 1.5.2
 
 Version 1.5.1
 
-1. Had accidentally released as java1.9 code when codeship.com the CI that I am using only has 1.7. Thinking about it since I don't use any features beyond 1.7 its best to release it as that version from maximum compatibility. 
+1. Had accidentally released as Java 1.9 code. Since the sources use no features beyond Java 1.7 it is now released as Java 1.7 for maximum compatibility.
 
 Version 1.5.0
 
