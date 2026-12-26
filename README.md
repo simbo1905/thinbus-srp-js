@@ -29,20 +29,20 @@ Check out the [Thinbus Spring Demo](https://bitbucket.org/simon_massey/thinbus-s
 For the definitions of the values discussed below please refer to the [SRP design page](http://srp.stanford.edu/design.html). The following sequence diagram shows how to register a user with an SRP salt and verifier as demonstrated by the 
 [Thinbus Spring Demo](https://bitbucket.org/simon_massey/thinbus-srp-spring-demo/overview). 
 
-![Thinbus SRP Register Diagram](http://simonmassey.bitbucket.io/thinbus/register.png "Thinbus SRP Register Diagram")
+![Thinbus SRP Register Diagram](images/register.png "Thinbus SRP Register Diagram")
 
 In the diagram above the user is shown a standard registration form which includes both the username (e.g email) and password fields. 
 They enter their email and password and click the register button. JavaScript then generates their random `salt` 
-and uses the salt, email and password to generate an SRP `verififer`. Only the email, `salt` and the `verifier` are transmitted to 
+and uses the salt, email and password to generate an SRP `verifier`. Only the email, `salt` and the `verifier` are transmitted to
 the server and the generated values are saved into the database keyed by the email. 
 
 **Note** Always use browser developer tools to inspect what you actually post to the server and only post the values shown 
 in the sequence diagram as defined in the [SRP design page](http://srp.stanford.edu/design.html). It is a protocol 
-violation and security bug if the raw password is accidently transmitted to the server even if it is ignored by the server. 
+violation and security bug if the raw password is accidentally transmitted to the server even if it is ignored by the server.
 
 The following sequence diagram shows how to login a registered user. 
 
-![Thinbus SRP Login Diagram](http://simonmassey.bitbucket.io/thinbus/login.png "Thinbus SRP Login Diagram")
+![Thinbus SRP Login Diagram](images/login.png "Thinbus SRP Login Diagram")
 
 In the diagram above the user is shown a standard login form. They enter their email and password and click the login button. 
 JavaScript then makes an AJAX call using their email to load their `salt` and a one-time server challenge `B`. JavaScript creates 
@@ -60,7 +60,7 @@ server knows the verifier matching the user password.
 
 **Note** Always use browser developer tools to inspect what you actually post to the server and only post the values shown 
 in the sequence diagram as defined in the [SRP design page](http://srp.stanford.edu/design.html). It is a protocol violation 
-and a security bug to accidently transmit to the server anything else even if it is ignored by the server. 
+and a security bug to accidentally transmit to the server anything else even if it is ignored by the server.
 
 **Note** the JavaScript client object (typically `SRP6JavascriptClientSessionSHA256`) must be destroyed after each login attempt. 
 The object is intended to be a temporary object and should be deleted to erase all traces of the password. You must also destroy 
@@ -74,7 +74,7 @@ You cannot pass this value back to the server from the client without compromisi
 The server should not use any values transmitted from the client other than those shown in the sequence diagram and 
 named in the [SRP design page](http://srp.stanford.edu/design.html).
 
-**Note** if you want to use the shared session key for follow-on cryptography you should use `client.getSessionKey()` to retrieved the
+**Note** if you want to use the shared session key for follow-on cryptography you should use `client.getSessionKey()` to retrieve the
 session key from the thinbus object and destroy the thinbus object as discussed above. The typical way to do this is to put the session key 
 into browser local session storage. Then you can unload the login page then load a main landing page that collects the session key 
 from storage.  
@@ -118,17 +118,17 @@ libraryDependencies += "org.bitbucket.simon_massey" % "thinbus-srp6a-js" % "1.6.
 
 ## Custom Configuration
 
-SHA-256 is the strongest hash algorithm Java 1.7/1.8 supports out of the box so it is recommended. The Javascript SHA-256 version is in `thinbus-srp6a-sha256-min.js`. The corresponding Java server SRP session class is `SRPJavascriptServerSessionSHA256`. The Java code is configured via constructor parameters. The JavaScript code is configured by defining an `SRP6CryptoParams` object literal before you include the main thinbus file: 
+SHA-256 is supported by Java 1.7/1.8 out of the box and is recommended. The Javascript SHA-256 version is in `thinbus-srp6a-sha256-min.js`. The corresponding Java server SRP session class is `SRPJavascriptServerSessionSHA256`. The Java code is configured via constructor parameters. The JavaScript code is configured by defining an `SRP6CryptoParams` object literal before you include the main thinbus file:
 
 ```Javascript
-var SRP6CryptoParams= {
-	N_base10: "19502997308733...
-	g_base10: "2", 
-	k_base16: "1a3d1769e1d6337....
-}
+var SRP6CryptoParams = {
+    N_base10: "19502997308733...",
+    g_base10: "2",
+    k_base16: "1a3d1769e1d6337..."
+};
 ``` 
 
-An extra implementation detail is that the JavaScript must be configure with `k`. In the SRP protocol `k` is computed from `N` and `g` which is why the Java code does not need it. The catch is that Nimbus uses the `java.net.BigInteger` byte array constructor when generating `k`. This byte array constructor is not available in JavaScript so the constant value computed by the Java must be added to the Javascript configuration. The `toString()` of the Java class will print each of `N`, `g` and `k` in the correct formats to configure the Javascript. 
+An extra implementation detail is that the JavaScript must be configured with `k`. In the SRP protocol `k` is computed from `N` and `g` which is why the Java code does not need it. The catch is that Nimbus uses the `java.net.BigInteger` byte array constructor when generating `k`. This byte array constructor is not available in JavaScript so the constant value computed by the Java must be added to the Javascript configuration. The `toString()` of the Java class will print each of `N`, `g` and `k` in the correct formats to configure the Javascript.
 
 ## Creating A Custom Large Safe Prime
 
@@ -180,13 +180,13 @@ Other JavaScript source files in the jar show the original copyright of the libr
 * Don't include any JS files [or any CSS files](http://stackoverflow.com/a/3613162/329496) from external sites onto your login page. 
 * Count the number of failed password attempts and present the user with a CAPTCHA after a dozen attempts. This slows down scripted online dictionary attacks. Consider suspending the account (possibly temporarily) after a large number of contiguous failed attempts to defeat someone carefully researching a user then trying to guess their likely password. 
 * Don't use an expensive hash function as you will open yourself up to large cloud usage bills and denial of service attacks. Also an expensive hash that will slow down a GPU a little may slow down a browser a lot. You can add your own hashcash feature to your login page if you must. 
-* Do expire the temporary login state `b` in the database. Usually the broswer and network take only hundreds of milliseconds to complete the protocol. Clocks might drift by a few seconds. So you should consider a low timeout (single digit seconds) on your cache to prevent someone making lots of guesses using the same challenge. 
+* Do expire the temporary login state `b` in the database. Usually the browser and network take only hundreds of milliseconds to complete the protocol. Clocks might drift by a few seconds. So you should consider a low timeout (single digit seconds) on your cache to prevent someone making lots of guesses using the same challenge.
 * Use [Subresource Integrity (SRI)](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) on *all* your assets to defeat trojan js and css attacks especially on your login page.
-* Use the [Have I Been Pwned password database](https://haveibeenpwned.com/Passwords) to check whether the hash of the users password matches a leaked password. That way securely at the browser you can check your user isnt setting a password verifier for a password that is known to be in a corpus of leaked passwords.
+* Use the [Have I Been Pwned password database](https://haveibeenpwned.com/Passwords) to check whether the hash of the users password matches a leaked password. That way securely at the browser you can check your user isn't setting a password verifier for a password that is known to be in a corpus of leaked passwords.
 
 ## License
 
-```
+```text
    Copyright 2014-2017 Simon Massey
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -204,29 +204,31 @@ Other JavaScript source files in the jar show the original copyright of the libr
 
 ## Build Prerequisites
 
-  - Java Platform (JDK 21 LTS to build and test; the Java compile target remains Java 8 for maximum compatibility)
+  - Java Platform (JDK 21 LTS to build and package; the Java compile target remains Java 8 for maximum compatibility)
+  - JDK 8 or 11 with the matching Maven profile to run the legacy GraalVM JavaScript integration tests
   - Maven http://maven.apache.org/
 
 ## Building
 
-This codebase compiles with modern `source`/`target` of 1.8 so it can be consumed by Java 8 servers while being built on the latest JDK Long Term Support. This codebase runs the JavaScript client
-code against the Java server to ensure that a web browser running the JS can 
-authenticate to the server. Legacy `jdk8` and `jdk11` Maven profiles that run the
-JavaScript against the Java server on GraalVM are retained for older JVMs: 
+This codebase compiles with modern `source`/`target` of 1.8 so it can be consumed by Java 8 servers while being built on the latest JDK Long Term Support. The JavaScript integration tests use the legacy GraalVM profiles intended for JDK 8/11. Build and package on JDK 21 with tests skipped, as the release workflow does:
 
 ```sh
 git clone https://github.com/simbo1905/thinbus-srp-js
 cd thinbus-srp-js
-mvn test package
+mvn -DskipTests package
+```
+
+To run the JavaScript integration tests on JDK 11, activate the `jdk11` profile (or use `jdk8` on JDK 8):
+
+```sh
+mvn -Pjdk11 test
 ```
 
 ## Contributing
 
-Contributions are most welcome. Before submitting a PR please ensure that both the Java and JavaScript unit tests work. 
-Contributions that do not pass all the tests on a current OpenJDK Long Term Support version will 
-not be accepted. 
+Contributions are most welcome. Before submitting a PR please ensure that both the Java and JavaScript unit tests work. Run the Java tests on a current OpenJDK LTS version and the JavaScript integration tests with the `jdk8` profile on JDK 8 or the `jdk11` profile on JDK 11.
 
-`mvn package`  
+`mvn -DskipTests package`
 
 ## Releasing
 
@@ -297,7 +299,7 @@ Version 1.3.3
 
 Version 1.3.2
 
-1. Renamed OpenSSLCryptoConfig to OpenSSLCryptoConfigConverter and made it more resilant to differences in the output of the openssl tools. 
+1. Renamed OpenSSLCryptoConfig to OpenSSLCryptoConfigConverter and made it more resilient to differences in the output of the openssl tools.
 
 Version 1.3.1
 
@@ -319,7 +321,7 @@ Version 1.2.0
 
 Version 1.1.1
 
-1. Added getters to be able to access the SRP paramaters outside of the anticipated login flow.  
+1. Added getters to be able to access the SRP parameters outside of the anticipated login flow.
 
 Version 1.1.0
 
