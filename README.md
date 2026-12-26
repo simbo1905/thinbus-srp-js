@@ -1,5 +1,13 @@
 # Thinbus Javascript Secure Remote Password (SRP)
 
+<!-- github-only:start -->
+[![Build](https://github.com/simbo1905/thinbus-srp-js/actions/workflows/release-on-tag.yml/badge.svg)](https://github.com/simbo1905/thinbus-srp-js/actions/workflows/release-on-tag.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/org.bitbucket.simon_massey/thinbus-srp6a-js)](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://www.apache.org/licenses/LICENSE-2.0.txt)
+![Java](https://img.shields.io/badge/Java-8%20/%2021-orange)
+[![AI Skill](https://img.shields.io/badge/AI-Skill-purple)](https://github.com/simbo1905/thinbus-srp-js/blob/main/.agents/skills/thinbus-srp-js/SKILL.md)
+<!-- github-only:end -->
+
 *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* 
 
 There is a npm version of the JavaScript code from this project up on GitHub at 
@@ -23,16 +31,41 @@ The spring demo app has been checked on IE8+, Edge, Chrome, FireFox, and Safari.
 
 [ ![Codeship Status for simon_massey/thinbus-srp-js](https://codeship.com/projects/f95bffe0-3b5d-0133-b993-428ee47fa127/status?branch=master)](https://codeship.com/projects/102093)
 
-## Maven Dependency
+## Installation / Maven Central
 
+Thinbus is published to [Maven Central](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js/versions). Browse all released versions on the [Maven Central versions page](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js/versions).
+
+Thinbus SRP-6a is a JavaScript implementation of the Secure Remote Password protocol for browser client sessions, paired with compatible Java server sessions built on the [Nimbus SRP6a Java](https://bitbucket.org/connect2id/nimbus-srp) library. The published jar bundles both the JavaScript and the Java code so a single dependency covers both sides.
+
+Maven:
+
+```xml
+<!-- Thinbus SRP -->
+<dependency>
+	<groupId>org.bitbucket.simon_massey</groupId>
+	<artifactId>thinbus-srp6a-js</artifactId>
+	<version>1.6.3</version>
+</dependency>
 ```
-	<!-- Thinbus SRP -->
-	<dependency>
-		<groupId>org.bitbucket.simon_massey</groupId>
-		<artifactId>thinbus-srp6a-js</artifactId>
-		<version>1.6.2</version>
-	</dependency>
+
+Gradle (Groovy DSL):
+
+```groovy
+implementation 'org.bitbucket.simon_massey:thinbus-srp6a-js:1.6.3'
 ```
+
+Gradle (Kotlin DSL):
+
+```kotlin
+implementation("org.bitbucket.simon_massey:thinbus-srp6a-js:1.6.3")
+```
+
+sbt:
+
+```scala
+libraryDependencies += "org.bitbucket.simon_massey" % "thinbus-srp6a-js" % "1.6.3"
+```
+
 
 ## Using
 
