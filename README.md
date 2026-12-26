@@ -8,16 +8,9 @@
 [![AI Skill](https://img.shields.io/badge/AI-Skill-purple)](https://github.com/simbo1905/thinbus-srp-js/blob/main/.agents/skills/thinbus-srp-js/SKILL.md)
 <!-- github-only:end -->
 
-*NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* 
+This package provides a Javascript [Secure Remote Password](http://srp.stanford.edu/) [SRP-6a](http://srp.stanford.edu/doc.html#papers) implementation for web browsers to perform a zero-knowledge proof-of-password to a web server. It comes with compatible Java classes which use the [Nimbus SRP6a Java](https://bitbucket.org/connect2id/nimbus-srp) library.
 
-There is a npm version of the JavaScript code from this project up on GitHub at 
-[thinbus-srp-npm](https://github.com/simbo1905/thinbus-srp-npm). In the long term I plan to 
-update the build scripts in this repo and the demos to fetch the JavaScript from the npm package 
-and delete the version in this repo. 
-
-*NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* *NEW* 
-
-This package provides a Javascript [Secure Remote Password](http://srp.stanford.edu/) [SRP-6a](http://srp.stanford.edu/doc.html#papers) implementation for web browsers to perform a zero-knowledge proof-of-password to a web server. It comes with compatible Java classes which use the [Nimbus SRP6a Java](https://bitbucket.org/connect2id/nimbus-srp) library. 
+An npm distribution of the JavaScript is maintained at [thinbus-srp-npm](https://github.com/simbo1905/thinbus-srp-npm).
 
 There are some implementations of SRP which are compatible with the Thinbus client code. This allows you to use Thinbus client code in the browser but other languages on the server: 
 
@@ -25,43 +18,7 @@ There are some implementations of SRP which are compatible with the Thinbus clie
 2. [thinbus-php](https://bitbucket.org/simon_massey/thinbus-php/overview) Uses the Thinbus Javascript library to do SRP authentication to PHP server code. It also includes a PHP SRP client that you can use for server-to-server authentication or for generating temporary passwords. 
 3. [pysrp_thinbus](https://github.com/SthPhoenix/pysrp_thinbus) is a fork of [pysrp](https://github.com/cocagne/pysrp) which is compatible with Thinbus so that you can use Python on the server. 
 
-The spring demo app has been checked on IE8+, Edge, Chrome, FireFox, and Safari. 
-
-## Installation / Maven Central
-
-Thinbus is published to [Maven Central](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js/versions). Browse all released versions on the [Maven Central versions page](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js/versions).
-
-Thinbus SRP-6a is a JavaScript implementation of the Secure Remote Password protocol for browser client sessions, paired with compatible Java server sessions built on the [Nimbus SRP6a Java](https://bitbucket.org/connect2id/nimbus-srp) library. The published jar bundles both the JavaScript and the Java code so a single dependency covers both sides.
-
-Maven:
-
-```xml
-<!-- Thinbus SRP -->
-<dependency>
-	<groupId>org.bitbucket.simon_massey</groupId>
-	<artifactId>thinbus-srp6a-js</artifactId>
-	<version>1.6.3</version>
-</dependency>
-```
-
-Gradle (Groovy DSL):
-
-```groovy
-implementation 'org.bitbucket.simon_massey:thinbus-srp6a-js:1.6.3'
-```
-
-Gradle (Kotlin DSL):
-
-```kotlin
-implementation("org.bitbucket.simon_massey:thinbus-srp6a-js:1.6.3")
-```
-
-sbt:
-
-```scala
-libraryDependencies += "org.bitbucket.simon_massey" % "thinbus-srp6a-js" % "1.6.3"
-```
-
+The spring demo app has been checked on Edge, Chrome, FireFox, and Safari.
 
 ## Using
 
@@ -122,7 +79,42 @@ session key from the thinbus object and destroy the thinbus object as discussed 
 into browser local session storage. Then you can unload the login page then load a main landing page that collects the session key 
 from storage.  
 
-**Note** You don't have to use AJAX for SRP. It is used in the examples to hide the fact that with SRP you need an additional round-trip to the server to generate a challenge using the users verifier. You can avoid using AJAX by splitting the username and password fields across two pages. The first page can send the username and the next page can have a hidden fields containing the user specific salt and the server challenge `B`. This simply replaces the AJAX trip with an explicit page load. 
+**Note** You don't have to use AJAX for SRP. It is used in the examples to hide the fact that with SRP you need an additional round-trip to the server to generate a challenge using the users verifier. You can avoid using AJAX by splitting the username and password fields across two pages. The first page can send the username and the next page can have a hidden fields containing the user specific salt and the server challenge `B`. This simply replaces the AJAX trip with an explicit page load.
+
+## Installation / Maven Central
+
+Thinbus is published to [Maven Central](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js/versions). Browse all released versions on the [Maven Central versions page](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js/versions).
+
+Thinbus SRP-6a is a JavaScript implementation of the Secure Remote Password protocol for browser client sessions, paired with compatible Java server sessions built on the [Nimbus SRP6a Java](https://bitbucket.org/connect2id/nimbus-srp) library. The published jar bundles both the JavaScript and the Java code so a single dependency covers both sides.
+
+Maven:
+
+```xml
+<!-- Thinbus SRP -->
+<dependency>
+	<groupId>org.bitbucket.simon_massey</groupId>
+	<artifactId>thinbus-srp6a-js</artifactId>
+	<version>1.6.3</version>
+</dependency>
+```
+
+Gradle (Groovy DSL):
+
+```groovy
+implementation 'org.bitbucket.simon_massey:thinbus-srp6a-js:1.6.3'
+```
+
+Gradle (Kotlin DSL):
+
+```kotlin
+implementation("org.bitbucket.simon_massey:thinbus-srp6a-js:1.6.3")
+```
+
+sbt:
+
+```scala
+libraryDependencies += "org.bitbucket.simon_massey" % "thinbus-srp6a-js" % "1.6.3"
+```
 
 ## Custom Configuration
 
@@ -164,14 +156,7 @@ g base10: 2
 k base16: 1a3d1769e1d6337...
 ```
 
-Else you could try the online version of that tool if it is currently up and running over on the [demo server](http://thinbus-n00p.rhcloud.com/dhparam). 
-
 You then use the `N` and `g` value to configure the Java session and use the `N`, `g` and `k` values to configure the Javascript session as outlined above. Also see `TestSRP6JavascriptClientSessionSHA256.js` which configures matching Java and Javascript sessions and tests them against one another. You should edit that test to use your own safe prime values and confirm that the test passes before attempting the use your configuration with a web browser. 
-
-Using the demo 2048 bit prime a modern developer workstation takes less than 90ms to do the math. 
-Trying out smaller 1024 bit primes on a low spec 2010 mac the browser takes between 0.05s and 0.10s to run the main srp work. 
-The timings depend on which of Firefox, Chrome or Safari is used. YMMV as Javascript runtimes and mobile hardware may vary considerably 
-so you should test the user experience on all the browsers you are targeting. 
 
 ## Javascript Code
 
@@ -196,8 +181,8 @@ Other JavaScript source files in the jar show the original copyright of the libr
 * Count the number of failed password attempts and present the user with a CAPTCHA after a dozen attempts. This slows down scripted online dictionary attacks. Consider suspending the account (possibly temporarily) after a large number of contiguous failed attempts to defeat someone carefully researching a user then trying to guess their likely password. 
 * Don't use an expensive hash function as you will open yourself up to large cloud usage bills and denial of service attacks. Also an expensive hash that will slow down a GPU a little may slow down a browser a lot. You can add your own hashcash feature to your login page if you must. 
 * Do expire the temporary login state `b` in the database. Usually the broswer and network take only hundreds of milliseconds to complete the protocol. Clocks might drift by a few seconds. So you should consider a low timeout (single digit seconds) on your cache to prevent someone making lots of guesses using the same challenge. 
-* *NEW* Use [Subresource Integrity (SRI)](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) on *all* your assets to defeat trojan js and css attacks especially on your login page.
-* *NEW* Use the [have I been p0wnd password database](https://www.troyhunt.com/ive-just-launched-pwned-passwords-version-2/) to look up whether the first few char of the hash of the users password pulls back hashes with an exact match. That way securely at the brower you can check your user isnt setting a password verifier for a password that is one of half a billion leaked passwords on the dark web.
+* Use [Subresource Integrity (SRI)](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) on *all* your assets to defeat trojan js and css attacks especially on your login page.
+* Use the [Have I Been Pwned password database](https://haveibeenpwned.com/Passwords) to check whether the hash of the users password matches a leaked password. That way securely at the browser you can check your user isnt setting a password verifier for a password that is known to be in a corpus of leaked passwords.
 
 ## License
 
@@ -219,58 +204,45 @@ Other JavaScript source files in the jar show the original copyright of the libr
 
 ## Build Prerequisites
 
-  - Java Platform (JDK 7+) http://www.oracle.com/technetwork/java/javase/downloads/index.html
-  - Maven2 http://maven.apache.org/
+  - Java Platform (JDK 21 LTS to build and test; the Java compile target remains Java 8 for maximum compatibility)
+  - Maven http://maven.apache.org/
 
 ## Building
 
-This codebase will aim to run against the latest JDK Long Term Support. 
-At the moment that is JDK 11. This codebase run the JavaScript client
-code against the Java server to ensure that a webbrowser running the JS can 
-authenticate to the server. It does that in the OpenJDK JVM using GraalVM: 
+This codebase compiles with modern `source`/`target` of 1.8 so it can be consumed by Java 8 servers while being built on the latest JDK Long Term Support. This codebase runs the JavaScript client
+code against the Java server to ensure that a web browser running the JS can 
+authenticate to the server. Legacy `jdk8` and `jdk11` Maven profiles that run the
+JavaScript against the Java server on GraalVM are retained for older JVMs: 
 
 ```sh
-git clone https://bitbucket.org/simon_massey/thinbus-srp-js
+git clone https://github.com/simbo1905/thinbus-srp-js
 cd thinbus-srp-js
-if java -version 2>&1 | grep 'openjdk version "11' ; then 
-  mvn -Pjdk11 test package 
-else 
-  echo "ERROR test on openjdk 11 please ";  
-fi
+mvn test package
 ```
 
 ## Contributing
 
 Contributions are most welcome. Before submitting a PR please ensure that both the Java and JavaScript unit tests work. 
-Contributions that do not pass all the tests on the current OpenJDK Long Term Support version (current OpenJDK 11) will 
-not be accepted. To run on the particlar JDK (either 8 or 11) run with the appropriate maven profile, e.g.:
+Contributions that do not pass all the tests on a current OpenJDK Long Term Support version will 
+not be accepted. 
 
-`mvn -Pjdk11 package`  
+`mvn package`  
 
 ## Releasing
 
-```
-# do a snaphost release
-mvn clean deploy
-
-# do a dry run of the real release
-mvn release:prepare -DdryRun=true
-
-# clean the dry run
-mvn release:clean
-
-# make the actual tag 
-mvn release:prepare 
-
-# checkout and deply the tag
-mvn release:perform
-```
+Releases are automated. Bump the version and push a Git tag of the form
+`release/x.y.z`; the GitHub Actions release workflow signs and deploys the
+artifact to Maven Central.
 
 ## Thankyou
 
 My thanks go to ej-technologies for giving free JProfiler licenses to opensource projects [ ![Profiled using JProfiler](https://www.ej-technologies.com/images/product_banners/jprofiler_small.png)](http://www.ej-technologies.com/products/jprofiler/overview.html)
 
 ## Release Notes
+
+Version 1.6.3
+
+1. Ships the JavaScript server session step-2 check that rejects a client ephemeral `A` of zero (mod `N`), preventing a malicious client from bypassing proof verification.
 
 Version 1.6.2
 
