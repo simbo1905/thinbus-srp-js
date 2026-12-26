@@ -27,10 +27,6 @@ There are some implementations of SRP which are compatible with the Thinbus clie
 
 The spring demo app has been checked on IE8+, Edge, Chrome, FireFox, and Safari. 
 
-## CI Build Status
-
-[ ![Codeship Status for simon_massey/thinbus-srp-js](https://codeship.com/projects/f95bffe0-3b5d-0133-b993-428ee47fa127/status?branch=master)](https://codeship.com/projects/102093)
-
 ## Installation / Maven Central
 
 Thinbus is published to [Maven Central](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js/versions). Browse all released versions on the [Maven Central versions page](https://central.sonatype.com/artifact/org.bitbucket.simon_massey/thinbus-srp6a-js/versions).
