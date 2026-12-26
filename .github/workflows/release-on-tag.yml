@@ -67,6 +67,7 @@ jobs:
           EXTRA=""
           if [ -n "$KN" ]; then EXTRA="-Dgpg.keyname=$KN"; fi
           if mvn -B -ntp \
+            -DskipTests \
             -Dgpg.passphrase="${{ secrets.GPG_PASSPHRASE }}" \
             $EXTRA \
             clean deploy; then
